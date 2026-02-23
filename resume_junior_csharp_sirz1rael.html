@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Никита Куракин · Junior C# .NET Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: #1a1e24;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .resume {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.1);
+            border: 1px solid #dde0e5;
+        }
+
+        .header {
+            background: #1e2b3a;
+            color: white;
+            padding: 2rem 2.5rem;
+            border-bottom: 4px solid #0f1a24;
+        }
+
+        .name-title h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.25rem;
+        }
+
+        .name-title .subhead {
+            font-size: 1.3rem;
+            font-weight: 400;
+            opacity: 0.85;
+            margin-bottom: 0.5rem;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            margin: 1rem 0 1.25rem;
+            background: rgba(255,255,255,0.08);
+            padding: 0.5rem 1rem;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.4rem 1rem;
+            background: transparent;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 0;
+            background: #fff;
+        }
+
+        .sidebar {
+            background: #fafbfc;
+            padding: 2rem 1.8rem;
+            border-right: 2px solid #e2e6ec;
+        }
+
+        .section {
+            margin-bottom: 2.2rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #1e2b3a;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #1e2b3a;
+            padding-bottom: 0.4rem;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: white;
+            border: 1px solid #3d4f60;
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e2b3a;
+            margin: 0.25rem 0.2rem;
+        }
+
+        .skill-block p {
+            margin: 0.5rem 0 0.2rem;
+            font-weight: 700;
+            color: #1a1e24;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+        }
+
+        .edu-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .edu-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e2b3a;
+        }
+
+        .edu-item .meta {
+            color: #3d4f60;
+            font-size: 0.9rem;
+            margin: 0.2rem 0 0.4rem;
+        }
+
+        .edu-item p {
+            font-size: 0.95rem;
+        }
+
+        .extra-item {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+        }
+
+        .extra-item .emoji {
+            font-size: 1.3rem;
+            line-height: 1.4;
+        }
+
+        .extra-item strong {
+            display: block;
+            font-size: 1rem;
+            color: #1e2b3a;
+            font-weight: 700;
+        }
+
+        .extra-item .desc {
+            font-size: 0.9rem;
+            color: #2e3b4a;
+        }
+
+        .main {
+            padding: 2rem 2rem 2rem 1.8rem;
+            background: white;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            color: #1e2b3a;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            border-left: 4px solid #1e2b3a;
+            padding-left: 1.5rem;
+            background: transparent;
+        }
+
+        .project-card {
+            border: 2px solid #dde0e5;
+            padding: 1.6rem;
+            margin-bottom: 1.5rem;
+            background: white;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .project-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e2b3a;
+            letter-spacing: -0.01em;
+        }
+
+        .project-links a {
+            color: #1e2b3a;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #9aaebb;
+        }
+
+        .project-links a:hover {
+            border-bottom: 2px solid #1e2b3a;
+        }
+
+        .tech-badge {
+            background: white;
+            border: 1px solid #3d4f60;
+            padding: 0.25rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e2b3a;
+            display: inline-block;
+            margin-right: 0.5rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .project-desc {
+            margin: 0.8rem 0 1rem;
+            color: #2e3b4a;
+        }
+
+        .project-features {
+            list-style: none;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .project-features li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.6rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .project-features li::before {
+            content: "—";
+            color: #1e2b3a;
+            font-weight: 600;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight {
+            background: #eef2f6;
+            padding: 0.2rem 0.4rem;
+            font-weight: 600;
+            color: #1e2b3a;
+            border-bottom: 2px solid #1e2b3a;
+        }
+
+        hr {
+            border: 0;
+            border-top: 2px solid #dde0e5;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 720px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: 0;
+                border-bottom: 2px solid #e2e6ec;
+            }
+            .header {
+                padding: 1.5rem;
+            }
+            .name-title h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <div class="header">
+            <div class="name-title">
+                <h1>Никита Куракин</h1>
+                <div class="subhead">Junior C# / .NET Developer</div>
+            </div>
+            <div class="location">
+                <span style="font-size:1.2rem;">📍</span> Санкт-Петербург · готов к удалённой работе / переезду
+            </div>
+            <div class="contact-row">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <a href="mailto:nkurakin.cl@gmail.com">nkurakin.cl@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span>🐙</span>
+                    <a href="https://github.com/sirz1rael" target="_blank">github.com/sirz1rael</a>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <a href="https://t.me/sirz1rael" target="_blank">@sirz1rael</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="section">
+                    <div class="section-title">Технические навыки</div>
+                    
+                    <div class="skill-block">
+                        <p>Языки</p>
+                        <div class="skill-items">
+                            <span class="skill-tag">C# (современный)</span>
+                            <span class="skill-tag">C++20</span>
+                            <span class="skill-tag">C (базовый)</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-block">
+                        <p>.NET / Платформы</p>
+                        <div class="skill-items">
+                            <span class="skill-tag">.NET 8 (Core)</span>
+                            <span class="skill-tag">.NET Framework 4.8</span>
+                            <span class="skill-tag">ASP.NET Core MVC</span>
+                            <span class="skill-tag">Web API</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-block">
+                        <p>Базы данных & ORM</p>
+                        <div class="skill-items">
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">SQLite</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MySQL (базовый)</span>
+                            <span class="skill-tag">EF Core (базовый)</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-block">
+                        <p>Инструменты / DevOps</p>
+                        <div class="skill-items">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">.NET CLI</span>
+                            <span class="skill-tag">Rider / VS</span>
+                            <span class="skill-tag">CMake</span>
+                            <span class="skill-tag">curl / Insomnia</span>
+                            <span class="skill-tag">Swagger</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-block">
+                        <p>Тестирование / отладка</p>
+                        <div class="skill-items">
+                            <span class="skill-tag">xUnit / NUnit (базовое)</span>
+                            <span class="skill-tag">ASAN</span>
+                            <span class="skill-tag">Valgrind</span>
+                            <span class="skill-tag">CTest</span>
+                            <span class="skill-tag">Google Test</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-block">
+                        <p>ОС</p>
+                        <div class="skill-items">
+                            <span class="skill-tag">Windows</span>
+                            <span class="skill-tag">Linux</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Образование</div>
+                    <div class="edu-item">
+                        <h4>Академия Транспортных Технологий</h4>
+                        <div class="meta">Санкт-Петербург · 2023 – 2026</div>
+                        <p>09.02.07 Информационные системы и программирование (выпускной курс)</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">Дополнительно</div>
+
+                    <div class="extra-item">
+                        <span class="emoji">🌐</span>
+                        <div>
+                            <strong>Английский язык</strong>
+                            <div class="desc">Intermediate (B1–B2). Хорошо читаю и понимаю документацию, техпереписка.</div>
+                        </div>
+                    </div>
+
+                    <div class="extra-item">
+                        <span class="emoji">🔌</span>
+                        <div>
+                            <strong>Хобби</strong>
+                            <div class="desc">Разработка печатных плат, embedded-программирование. Понимание железа и низкоуровневого взаимодействия.</div>
+                        </div>
+                    </div>
+
+                    <div class="extra-item">
+                        <span class="emoji">⚡</span>
+                        <div>
+                            <strong>Личные качества</strong>
+                            <div class="desc">Усидчивость, внимание к деталям, концентрация, командная работа.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main">
+                <div class="about-text">
+                    Начинал путь в программировании с языков C и C++, поэтому ценю в C# его компилируемую природу, производительность и структурную близость к «классическому» си-подобному синтаксису. Меня привлекает гибкость C#, выразительность LINQ и стройная реализация объектно-ориентированной парадигмы. Увлекаюсь написанием инструментов для разработчиков: развиваю пет-проект — библиотеку логирования <span class="highlight">yetanotherlogger</span>. Обладаю усидчивостью и погружаюсь в задачу с головой, легко нахожу общий язык в команде. Ищу возможность сделать первые шаги в коммерческой разработке, чтобы расти как профессионал.
+                </div>
+
+                <div class="section" style="margin-top:0">
+                    <div class="section-title">Пет‑проект</div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <span class="project-name">YetAnotherLogger</span>
+                            <div class="project-links">
+                                <a href="https://github.com/sirz1rael/yetanotherlogger" target="_blank">GitHub →</a>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:0.8rem;">
+                            <span class="tech-badge">C++17</span>
+                            <span class="tech-badge">CMake</span>
+                            <span class="tech-badge">многопоточность</span>
+                            <span class="tech-badge">STL</span>
+                            <span class="tech-badge">filesystem</span>
+                            <span class="tech-badge">ASAN</span>
+                            <span class="tech-badge">Valgrind</span>
+                        </div>
+
+                        <div class="project-desc">
+                            Легковесная, потокобезопасная, header-only библиотека логирования с нуля. Архитектура на паттерне «Sink» — гибкая маршрутизация логов (консоль, файл, кастомные потоки).
+                        </div>
+
+                        <ul class="project-features">
+                            <li><strong>Ротация файлов:</strong> автоматическое ограничение размера логов (напр. 10 МБ) и количества архивов.</li>
+                            <li><strong>Диагностика:</strong> встроена поддержка AddressSanitizer и Valgrind, настроены цели CMake.</li>
+                            <li><strong>Качество кода:</strong> `.clang-format`, `.clang-tidy`, тесты CTest.</li>
+                            <li><strong>Основная сложность:</strong> переход на современный C++17 `<filesystem>` для кроссплатформенности и надёжности.</li>
+                        </ul>
+                        
+                        <div style="background-color:#f2f5f8; padding:0.8rem; font-size:0.9rem; margin-top:1rem; color:#1e2b3a; border-left: 4px solid #1e2b3a;">
+                            Я считаю, что проект демонстрирует владение многопоточностью, архитектурным паттерном, заботой о качестве (тесты, санитайзеры) — ключевые навыки для .NET‑разработчика.
+                        </div>
+                    </div>
+
+                    <div style="border: 2px dashed #9aaebb; padding: 1rem; color: #2e3b4a; margin-top: 1.2rem;">
+                        <span style="font-weight:600;">В настоящее время</span> активно осваиваю экосистему .NET, пишу учебные примеры на C#. Глубокое понимание C++ и низкоуровневой разработки позволяет быстро вникать в тонкости платформы .NET.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
